@@ -64,6 +64,17 @@ public class ExcursionDAOImpl implements ExcursionDAO {
 
     @Override
     public void eliminar(int id) throws PersistenciaException {
-        throw new PersistenciaException("Operación no implementada");
+
+        String sql = "DELETE FROM excursiones.excursion WHERE id = ?";
+
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new PersistenciaException("No fue posible eliminar la excursión");
+        }
     }
 }
